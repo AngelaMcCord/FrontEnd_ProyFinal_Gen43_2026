@@ -36,3 +36,11 @@ export type Booking = {
   status: "CONFIRMED" | "CANCELLED";
   createdAt?: string;
 };
+
+export type Message = {
+  _id: string;
+  bookingId: string;
+  senderId: string;
+  content: string;
+  createdAt?: string;
+};
