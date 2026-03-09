@@ -9,6 +9,7 @@ import { CreateListingPage } from "./pages/CreateListingPage";
 import { MyTripsPage } from "./pages/MyTripsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ProtectedRoute } from "./router/ProtectedRoute";
+import { BookingChatPage } from "./pages/BookingChatPage";
 
 export const router = createBrowserRouter([
   {
