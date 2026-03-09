@@ -9,12 +9,31 @@ import { Skeleton } from "../components/ui/Skeleton";
 import { Input } from "../components/ui/Input";
 import toast from "react-hot-toast";
 import { ApiError, mapApiStatusToUserMessage } from "../api/errors";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+const schema = z.object({
+  message: z.string().min(1, "Mensaje requerido"),
+});
+
+type Form = z.infer<typeof schema>;
 
 export function BookingChatPage() {
   const { token } = useAuth();
   const { id } = useParams();
   const [items, setItems] = useState<Message[] | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<Form>({
+    resolver: zodResolver(schema),
+    mode: "onTouched",
+  });
 
   async function load() {
     if (!token) return;
@@ -30,6 +49,10 @@ export function BookingChatPage() {
     } finally {
       setLoading(false);
     }
+  }
+
+  const onSubmit = async (values: Form) =>{
+    console.log(values);
   }
 
   useEffect(() => { load(); /* eslint-disable-next-line */ }, [token]);
@@ -63,10 +86,23 @@ export function BookingChatPage() {
           <div className="send-message">
             <Card>
               <div className="flex flex-col justify-between gap-2 p-4">
-                <Input/>
-                <div className="flex justify-left">
-                  <Button>Enviar</Button>
-                </div>
+                <form
+                  onSubmit={handleSubmit(onSubmit)}
+                >
+                  <Input
+                    placeholder="Mensaje"
+                    {...register("message")}
+                    error={errors.message?.message}
+                  />
+                  <div className="flex justify-left">
+                    <Button
+                      type="submit"
+                      loading={isSubmitting}
+                    >
+                      Enviar
+                    </Button>
+                  </div>
+                </form>
               </div>
             </Card>
           </div>

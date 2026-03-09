@@ -26,6 +26,7 @@ export const router = createBrowserRouter([
           { path: "/trips", element: <MyTripsPage /> },
           { path: "/host", element: <HostDashboardPage /> },
           { path: "/host/new", element: <CreateListingPage /> },
+          { path: "/chat/:id", element: <BookingChatPage /> },
         ],
       },
 
