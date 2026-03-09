@@ -52,7 +52,21 @@ export function BookingChatPage() {
   }
 
   const onSubmit = async (values: Form) =>{
-    console.log(values);
+    if (!token) {
+      toast.error("Debes iniciar sesión");
+      return;
+    }
+
+    try {
+      if (!id) return;
+      await sendMessageApi(token, id, values.message);
+      load();
+    } catch (e) {
+      const err = e as ApiError;
+      toast.error(
+        mapApiStatusToUserMessage(err.status, err.message)
+      );
+    }
   }
 
   useEffect(() => { load(); /* eslint-disable-next-line */ }, [token]);
