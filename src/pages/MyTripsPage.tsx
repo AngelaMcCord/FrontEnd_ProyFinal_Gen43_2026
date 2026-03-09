@@ -7,6 +7,7 @@ import { Button } from "../components/ui/Button";
 import { Skeleton } from "../components/ui/Skeleton";
 import toast from "react-hot-toast";
 import { ApiError, mapApiStatusToUserMessage } from "../api/errors";
+import { router } from "../router";
 
 export function MyTripsPage() {
   const { token } = useAuth();
@@ -69,9 +70,14 @@ export function MyTripsPage() {
                 </div>
 
                 {b.status === "CONFIRMED" ? (
-                  <Button variant="danger" onClick={() => cancel(b._id)}>
-                    Cancelar
-                  </Button>
+                  <div>
+                    <Button variant="secondary" onClick={() => { router.navigate(`/chat/${b._id}`) }}>
+                      Chat
+                    </Button>
+                    <Button variant="danger" onClick={() => cancel(b._id)}>
+                      Cancelar
+                    </Button>
+                  </div>
                 ) : (
                   <Button variant="ghost" disabled>
                     Cancelada
