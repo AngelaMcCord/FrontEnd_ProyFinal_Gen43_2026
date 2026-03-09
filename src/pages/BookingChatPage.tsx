@@ -20,7 +20,7 @@ const schema = z.object({
 type Form = z.infer<typeof schema>;
 
 export function BookingChatPage() {
-  const { token } = useAuth();
+  const { token, user } = useAuth();
   const { id } = useParams();
   const [items, setItems] = useState<Message[] | null>(null);
   const [loading, setLoading] = useState(true);
@@ -88,13 +88,32 @@ export function BookingChatPage() {
       ) : (
         <div>
           <div className="space-y-3">
-            {(items || []).map((b) => {
-              return (
-                <Card key={b._id} className="p-4">
-                  <h1>Hi</h1>
-                </Card>
-              );
-            })}
+            {
+              items?.length !== 0 ?
+              <Card>
+                {(items || []).map((m) => {
+                  return (
+                    <div key={m._id} className="p-4">
+                      {
+                        m.senderId === user?._id ?
+                        <div className="flex w-full justify-end">
+                          <div className="bg-rose-300 p-2 rounded-2xl">
+                            {m.message}
+                            <p className="text-gray-600/50 text-xs">{m.createdAt}</p>
+                          </div>
+                        </div> :
+                        <div className="flex w-full justify-start">
+                          <div className="bg-rose-100 p-2 rounded-2xl">
+                            {m.message}
+                            <p className="text-gray-600/50 text-xs">{m.createdAt}</p>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  );
+                })}
+              </Card> : null
+            }
             {items?.length === 0 ? <div className="text-neutral-700 p-4 bg-slate-200 rounded-2xl mb-2">No hay messages en esta reserva</div> : null}
           </div>
           <div className="send-message">

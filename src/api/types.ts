@@ -43,4 +43,5 @@ export type Message = {
   senderId: string;
   content: string;
   createdAt?: string;
+  message: string;
 };
