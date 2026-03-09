@@ -65,7 +65,22 @@ export function HostDashboardPage() {
                       {b.nights} noches · ${b.totalPrice}
                     </div>
                   </div>
-                  <div className="text-xs text-neutral-500">Status: {b.status}</div>
+                  <div className="flex flex-col gap-2 text-xs text-neutral-500">
+                    {
+                      b.status === 'CONFIRMED' ?
+                      <Link
+                        to={`/chat/${b._id}`}
+                        className="text-right"
+                      >
+                        <Button
+                          variant="secondary"
+                        >
+                          Chat
+                        </Button>
+                      </Link> : null
+                    }
+                    Status: {b.status}
+                  </div>
                 </div>
               </Card>
             );

@@ -61,6 +61,7 @@ export function BookingChatPage() {
       if (!id) return;
       await sendMessageApi(token, id, values.message);
       load();
+      reset();
     } catch (e) {
       const err = e as ApiError;
       toast.error(
